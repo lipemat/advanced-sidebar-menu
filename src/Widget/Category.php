@@ -19,12 +19,9 @@ use Advanced_Sidebar_Menu\Menus\Category as CategoryMenu;
  * @formatter      :on
  *
  * @implements Widget<CATEGORY_SETTINGS, DEFAULTS>
- * @implements WidgetWithId<CATEGORY_SETTINGS, DEFAULTS>
  * @extends \WP_Widget<CATEGORY_SETTINGS>
- *
- * @phpstan-ignore class.implementsDeprecatedInterface (Remove when minimum PRO version requires the basic version 9.8.0)
  */
-class Category extends \WP_Widget implements Widget, WidgetWithId {
+class Category extends \WP_Widget implements Widget {
 	/**
 	 * @use Checkbox<CATEGORY_SETTINGS>
 	 */

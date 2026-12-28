@@ -80,12 +80,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/../src/Blocks/Block_Abstract.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$args of method Advanced_Sidebar_Menu\\\\Widget\\\\Widget\\<WIDGET_SETTINGS of array\\<string, array\\<string, string\\>\\|int\\|string\\>,DEFAULTS of array\\<string, array\\<string, string\\>\\|int\\|string\\>\\>\\:\\:widget\\(\\) expects array\\{name\\?\\: string, id\\?\\: string, id_increment\\?\\: string, description\\?\\: string, class\\?\\: string, before_widget\\: string, after_widget\\: string, before_title\\: string, \\.\\.\\.\\}, non\\-empty\\-array given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/../src/Blocks/Block_Abstract.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Returning false in a method without a `bool` return type\\. Return `null` with `\\<type\\>\\|null` or add `bool` to the return type\\.$#',
 	'identifier' => 'lipemat.returnNullOverFalse',
 	'count' => 1,

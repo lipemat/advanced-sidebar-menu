@@ -19,12 +19,9 @@ use Advanced_Sidebar_Menu\Utils;
  * @formatter      :on
  *
  * @implements Widget<PAGE_SETTINGS, DEFAULTS>
- * @implements WidgetWithId<PAGE_SETTINGS, DEFAULTS>
  * @extends \WP_Widget<PAGE_SETTINGS>
- *
- * @phpstan-ignore class.implementsDeprecatedInterface (Remove when minimum PRO version requires the basic version 9.8.0)
  */
-class Page extends \WP_Widget implements Widget, WidgetWithId {
+class Page extends \WP_Widget implements Widget {
 	/**
 	 * @use Checkbox<PAGE_SETTINGS>
 	 */
