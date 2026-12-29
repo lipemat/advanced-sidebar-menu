@@ -77,7 +77,7 @@ class Categories extends Block_Abstract implements Block {
 	 * @phpstan-return array<key-of<CATEGORY_ATTRIBUTES>, ATTR_SHAPE>
 	 * @return array
 	 */
-	public function get_attributes() {
+	public function get_attributes(): array {
 		return apply_filters( 'advanced-sidebar-menu/blocks/categories/attributes', [
 			Widget::INCLUDE_PARENT           => Attribute::factory( [
 				'type'    => 'boolean',

@@ -4,9 +4,12 @@ namespace Advanced_Sidebar_Menu;
 
 use Advanced_Sidebar_Menu\Rules\Utils as Rules;
 use Advanced_Sidebar_Menu\Traits\Singleton;
+use Advanced_Sidebar_Menu\Widget\Widget;
 
 /**
  * Various helpers for the Advanced Sidebar Menu plugin.
+ *
+ * @phpstan-import-type WIDGET_ARGS from Widget
  *
  * @author OnPoint Plugins
  * @since  8.4.1
@@ -153,5 +156,25 @@ class Utils implements Rules {
 
 		$valid = \array_filter( $ids, fn( int $val ) => $val > 0 );
 		return \array_values( \array_unique( $valid ) );
+	}
+
+
+	/**
+	 * Get the arguments a sidebar (widget area) was registered with.
+	 *
+	 * @since 9.9.1
+	 *
+	 * @see   register_sidebar()
+	 *
+	 * @param string $sidebar_id - ID of the sidebar.
+	 *
+	 * @phpstan-return ?WIDGET_ARGS
+	 * @return ?array
+	 */
+	public function get_registered_sidebar( string $sidebar_id ): ?array {
+		if ( '' === $sidebar_id ) {
+			return null;
+		}
+		return $GLOBALS['wp_registered_sidebars'][ $sidebar_id ] ?? null;
 	}
 }

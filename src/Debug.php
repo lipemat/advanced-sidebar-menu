@@ -78,6 +78,9 @@ class Debug {
 			return sanitize_text_field( wp_unslash( $value ) );
 		}, (array) $_GET[ static::DEBUG_PARAM ] ); //phpcs:ignore -- Input is sanitized.
 
+		// Widget settings never have numeric keys.
+		$overrides = \array_filter( $overrides, '\is_string', ARRAY_FILTER_USE_KEY );
+
 		// Do not allow passing a non-public post type.
 		if ( isset( $overrides['post_type'] ) ) {
 			$type = get_post_type_object( $overrides['post_type'] );

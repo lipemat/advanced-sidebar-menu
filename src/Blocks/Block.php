@@ -41,7 +41,7 @@ interface Block {
 	 *
 	 * @return array<string, ATTR_SHAPE|Attribute>
 	 */
-	public function get_attributes();
+	public function get_attributes(): array;
 
 
 	/**

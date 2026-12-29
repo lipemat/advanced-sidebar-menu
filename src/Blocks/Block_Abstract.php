@@ -44,9 +44,11 @@ use Advanced_Sidebar_Menu\Widget_Options\Shared\Style_Targeting;
  *
  * @phpstan-template SETTINGS of array<string, string|int|bool|array<string, string>>
  * @phpstan-template WIDGET_SETTINGS of array<string, string|int|array<string, string>>
- * @phpstan-template DEFAULTS of array<key-of<SETTINGS>, int|string|array<string, string>>
+ * @phpstan-template DEFAULTS of array<key-of<WIDGET_SETTINGS>, int|string|array<string, string>>
+ *
+ * @implements Block<WIDGET_SETTINGS, DEFAULTS>
  */
-abstract class Block_Abstract {
+abstract class Block_Abstract implements Block {
 	public const NAME = 'block-abstract';
 
 	public const RENDER_REQUEST = 'isServerSideRenderRequest';
@@ -73,35 +75,11 @@ abstract class Block_Abstract {
 
 
 	/**
-	 * @todo  Remove once minimum required PRO is 9.10.0
-	 *
-	 * @return array<string, ATTR_SHAPE|Attribute>
-	 */
-	abstract protected function get_attributes();
-
-
-	/**
-	 * @todo  Remove once minimum required PRO is 9.10.0
-	 *
-	 * @return Widget<WIDGET_SETTINGS, DEFAULTS>
-	 */
-	abstract protected function get_widget_class();
-
-
-	/**
-	 * @todo  Remove once minimum required PRO is 9.10.0
-	 *
-	 * @return string
-	 */
-	abstract protected function get_description();
-
-
-	/**
 	 * Actions and filters.
 	 *
 	 * @return void
 	 */
-	public function hook() {
+	public function hook(): void {
 		add_action( 'init', [ $this, 'register' ] );
 		add_filter( 'advanced-sidebar-menu/scripts/js-config', [ $this, 'js_config' ] );
 		add_filter( 'widget_display_callback', [ $this, 'short_circuit_widget_blocks' ], 10, 3 );
@@ -253,15 +231,15 @@ abstract class Block_Abstract {
 	 *
 	 * @filter advanced-sidebar-menu/pro-scripts/js-config
 	 *
-	 * @return array
+	 * @return array{
+	 *     blocks: array<string, array{
+	 *        id: string,
+	 *        attributes: array<string, ATTR_SHAPE|Attribute>
+	 *     }>
+	 * }
 	 */
-	public function js_config( array $config ) {
-		if ( $this instanceof Block ) {
-			$name = $this->get_name();
-		} else {
-			$name = static::NAME;
-		}
-
+	public function js_config( array $config ): array {
+		$name = $this->get_name();
 		$config['blocks'][ \explode( '/', $name )[1] ] = [
 			'id'         => $name,
 			'attributes' => $this->get_attributes(),
@@ -381,8 +359,9 @@ abstract class Block_Abstract {
 		$widget_args = $this->widget_args;
 
 		// Use the sidebar arguments if available.
-		if ( isset( $attr[ self::SIDEBAR_ID ], $GLOBALS['wp_registered_sidebars'][ $attr[ self::SIDEBAR_ID ] ] ) && '' !== $attr[ self::SIDEBAR_ID ] ) {
-			$widget_args = wp_parse_args( (array) $GLOBALS['wp_registered_sidebars'][ $attr[ self::SIDEBAR_ID ] ], $widget_args );
+		$sidebar = Utils::instance()->get_registered_sidebar( $attr[ self::SIDEBAR_ID ] ?? '' );
+		if ( \is_array( $sidebar ) ) {
+			$widget_args = \array_merge( $widget_args, $sidebar );
 		}
 
 		$classnames = '';
